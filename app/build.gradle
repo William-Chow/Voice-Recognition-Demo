@@ -1,6 +1,6 @@
 plugins {
+    // AGP 9 compiles Kotlin itself (built-in Kotlin), so there is no kotlin-android plugin here.
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.jetbrains.kotlin.compose)
 }
 
@@ -23,13 +23,13 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId "com.kotlin.voice"
+        applicationId = "com.kotlin.voice"
         minSdk = 27
         targetSdk = 36
         versionCode = 7
         versionName = "6.1"
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Signing credentials are loaded from key.properties (git-ignored, not committed).
@@ -37,10 +37,10 @@ android {
         release {
             if (keystorePropertiesFile.exists()) {
                 // storeFile in key.properties is repo-root-relative, so resolve from the root project.
-                storeFile rootProject.file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['keyAlias']
-                keyPassword keystoreProperties['keyPassword']
+                storeFile = rootProject.file(keystoreProperties['storeFile'])
+                storePassword = keystoreProperties['storePassword']
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
             }
         }
     }
@@ -51,15 +51,13 @@ android {
             // R8 already strips unused code; without this the resources it orphans stay in the APK.
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            signingConfig = signingConfigs.release
         }
     }
+    // Built-in Kotlin takes its jvmTarget from targetCompatibility, so no kotlinOptions block.
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = '17'
     }
     buildFeatures {
         compose = true

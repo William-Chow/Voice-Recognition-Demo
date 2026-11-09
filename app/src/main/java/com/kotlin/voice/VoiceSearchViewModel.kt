@@ -341,7 +341,6 @@ class VoiceSearchViewModel @JvmOverloads constructor(
         countdownJob?.cancel()
         recognizer?.destroy()
         recognizer = null
-        super.onCleared()
     }
 
     private companion object {
