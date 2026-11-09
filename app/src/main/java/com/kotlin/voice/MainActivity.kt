@@ -1,9 +1,13 @@
 package com.kotlin.voice
 
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -54,12 +58,25 @@ class MainActivity : AppCompatActivity() {
                 if (state.settingsLoaded) settingsLoaded = true
             }
 
+            val darkTheme = when (state.settings.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+
+            // Draw behind the system bars on every API level, not only where Android 15 forces it,
+            // with bar icons that follow the in-app theme: the default follows the system setting,
+            // which leaves dark icons on a dark app when only the app is set to Dark.
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(LIGHT_NAV_SCRIM, DARK_NAV_SCRIM) { darkTheme },
+                )
+                onDispose {}
+            }
+
             VoiceTheme(
-                darkTheme = when (state.settings.themeMode) {
-                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
-                    ThemeMode.LIGHT -> false
-                    ThemeMode.DARK -> true
-                },
+                darkTheme = darkTheme,
                 dynamicColor = state.settings.dynamicColor,
             ) {
                 VoiceSearchScreen(viewModel = viewModel)
@@ -75,5 +92,12 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         inAppUpdate.onDestroy()
         super.onDestroy()
+    }
+
+    private companion object {
+        // Scrims behind 3-button navigation, so its icons stay legible over app content.
+        // Gesture navigation ignores them. Values match androidx.activity's own defaults.
+        val LIGHT_NAV_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+        val DARK_NAV_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
     }
 }
