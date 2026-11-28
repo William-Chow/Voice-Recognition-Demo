@@ -72,10 +72,15 @@ app. Search history stays on the device and is excluded from cloud backup (see
 
 ## Before a release
 
-- [ ] Publish a GDPR message in the AdMob console (Privacy & messaging). Without one,
+Done once, and still in place (checked 2026-11-28; 6.2 is live on Google Play):
+
+- [x] A GDPR message is published in the AdMob console (Privacy & messaging). Without one,
       `canRequestAds()` stays false in the EEA and no banner is shown there.
-- [ ] Host PRIVACY.md at a public URL and link it in the Play Console.
-- [ ] Update Play Data safety: crash logs and device identifiers (Crashlytics), advertising ID
-      (AdMob), microphone (not stored).
+- [x] PRIVACY.md is linked from the Play listing.
+- [x] Play Data safety declares crash logs, diagnostics, device or other IDs, app interactions
+      and approximate location; the microphone audio is not stored, so it is not declared.
+
+Every release:
+
 - [ ] Bump `versionCode` / `versionName` in `app/build.gradle`.
 - [ ] Confirm `uploadCrashlyticsMappingFileRelease` ran, or release stack traces stay obfuscated.
