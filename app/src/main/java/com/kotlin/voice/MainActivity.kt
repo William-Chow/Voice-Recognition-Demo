@@ -1,10 +1,12 @@
 package com.kotlin.voice
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
@@ -12,15 +14,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.material.color.DynamicColors
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.kotlin.voice.ui.VoiceApp
 import com.kotlin.voice.ui.theme.VoiceTheme
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var inAppUpdate: InAppUpdate
+    private val viewModel: DictationViewModel by viewModels()
 
     // Read by the splash screen to decide when the first frame may be drawn.
     private var settingsLoaded = false
@@ -50,8 +53,11 @@ class MainActivity : AppCompatActivity() {
         // Collect EEA consent first; the ads SDK is only initialised once we may request ads.
         AdsConsent.gather(this)
 
+        // The launcher shortcut "New voice note" opens straight into dictation. Only on a fresh
+        // start: after rotation the editor it opened is already in the ViewModel.
+        if (savedInstanceState == null) handleShortcut(intent)
+
         setContent {
-            val viewModel: VoiceSearchViewModel = viewModel()
             val state by viewModel.uiState.collectAsStateWithLifecycle()
 
             LaunchedEffect(state.settingsLoaded) {
@@ -79,9 +85,18 @@ class MainActivity : AppCompatActivity() {
                 darkTheme = darkTheme,
                 dynamicColor = state.settings.dynamicColor,
             ) {
-                VoiceSearchScreen(viewModel = viewModel)
+                VoiceApp(viewModel = viewModel)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShortcut(intent)
+    }
+
+    private fun handleShortcut(intent: Intent?) {
+        if (intent?.action == ACTION_DICTATE) viewModel.openNewNote(startDictation = true)
     }
 
     override fun onResume() {
@@ -94,7 +109,10 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    private companion object {
+    companion object {
+        /** The launcher shortcut's action (res/xml/shortcuts.xml). */
+        const val ACTION_DICTATE = "com.kotlin.voice.action.DICTATE"
+
         // Scrims behind 3-button navigation, so its icons stay legible over app content.
         // Gesture navigation ignores them. Values match androidx.activity's own defaults.
         val LIGHT_NAV_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the launcher icon → "New voice note": straight into dictation. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="dictate"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_dictate_short"
+        android:shortcutLongLabel="@string/shortcut_dictate_long">
+        <intent
+            android:action="com.kotlin.voice.action.DICTATE"
+            android:targetPackage="com.kotlin.voice"
+            android:targetClass="com.kotlin.voice.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Android 11 and below. Voice search queries are the user's own words and can be sensitive, so
-  the DataStore file that holds the history is kept off Google's backup servers. Losing it costs
-  nothing: the app is fully usable with an empty history.
+  Android 11 and below. Notes are backed up (losing them on a new phone is worse than useless);
+  the settings DataStore, which held voice-search history before 7.0, is not.
 -->
 <full-backup-content>
     <exclude domain="file" path="datastore/voice_search.preferences_pb" />

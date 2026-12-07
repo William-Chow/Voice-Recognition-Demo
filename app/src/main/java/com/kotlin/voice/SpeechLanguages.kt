@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
@@ -29,8 +30,23 @@ object SpeechLanguages {
         val locales = reported.ifEmpty { configuredLocales() }
         return locales
             .distinctBy { it.toLanguageTag() }
-            .map { SpeechLanguage(it.toLanguageTag(), it.getDisplayName(it).replaceFirstChar(Char::uppercase)) }
+            .map { SpeechLanguage(it.toLanguageTag(), label(it)) }
+            .sortedBy { it.label.lowercase() }
     }
+
+    /** "Bahasa Melayu (Malaysia)", "中文 (中国)": each language named in itself. */
+    fun labelFor(tag: String): String = label(Locale.forLanguageTag(tag))
+
+    /**
+     * The language the app itself runs in. Locale.getDefault() alone would ignore a per-app
+     * language chosen in system Settings.
+     */
+    fun appLanguageTag(): String {
+        val appLocales = AppCompatDelegate.getApplicationLocales()
+        return (appLocales[0] ?: Locale.getDefault()).toLanguageTag()
+    }
+
+    private fun label(locale: Locale): String = locale.getDisplayName(locale).replaceFirstChar { it.uppercase(locale) }
 
     private suspend fun requestSupportedLanguages(context: Context): List<Locale> =
         suspendCancellableCoroutine { continuation ->

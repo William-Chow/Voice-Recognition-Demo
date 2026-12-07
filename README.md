@@ -1,16 +1,24 @@
-# Voice Search
+# Tutur: Speech to Text Notes
 
-An Android voice search app: speak, see the transcript, and the search opens in your browser.
-Jetpack Compose + Material 3, single Activity, no backend of its own.
+Non-stop dictation into notes: speak, pause, carry on, and the words land at the cursor. Notes are
+saved on the phone, searchable, and can be copied, shared, exported as .txt or searched on the web.
+Jetpack Compose + Material 3, single Activity, no backend of its own. Package `com.kotlin.voice`
+(on Play since 2023 as "Voice Recognition Demo", then a voice-search app; renamed in 7.0).
 
 ## What it does
 
-- Live transcription while you speak, using the device's own `SpeechRecognizer`
-- Auto-searches ~2s after you stop — cancel or edit the text first if you want
-- Four engines (Google, YouTube, Bing, DuckDuckGo); the choice is remembered
-- Recognition language follows the app's language, or pick one the engine supports
-- Falls back to on-device recognition once when the network is unreachable
-- Recent searches kept locally (20, de-duplicated), copy/share, in-app updates
+- Dictation keeps going across pauses: the device `SpeechRecognizer` ends a session at the first
+  silence, so the app starts the next one by itself until you tap stop or stay quiet ~1 minute
+- Words heard but not yet final are never dropped (committed on stop, on a pause, on leaving)
+- Inserts at the cursor or replaces a selection, with typist spacing and sentence capitals
+- Spoken punctuation ("comma", "titik", "逗号"…) in en, ms, id, zh, es, pt; engine formatting on 13+
+- One-tap switching between recently used speech languages; falls back to on-device recognition
+  when the network is unreachable
+- Notes stored as JSON in private storage (atomic writes; a damaged file is set aside, never
+  overwritten), included in Android backup; export all as one .txt through the share sheet
+- Launcher shortcut "New voice note"; keeps the screen on while dictating (setting)
+- UI in English, Malay, Indonesian, Simplified and Traditional Chinese, Spanish, Brazilian Portuguese
+- One banner ad, on the note list only (never on the dictation screen), behind UMP consent
 
 ## Building
 
@@ -46,29 +54,36 @@ Crashlytics collection off, so development never touches live ads or the crash d
 ./gradlew :app:testDebugUnitTest
 ```
 
-67 unit tests covering URL building and encoding, the preferences/history repository, the
-in-app update policy (including what to resume on return), and the ViewModel (countdown, the stop-then-late-result race, offline retry,
-language and engine persistence). Robolectric is used where an Android API is unavoidable; the repository tests run
-against a throwaway DataStore file.
+91 unit tests: text assembly (spoken punctuation, spacing, capitals, cursor insertion), the notes
+store (restart, damaged file), settings, URL building, the in-app update policy, and the ViewModel
+driven through a fake `SpeechEngine` (restart across pauses, partial words kept, silence timeout,
+offline/busy/language fallbacks, autosave, delete + undo). Robolectric is used where an Android API
+is unavoidable; storage tests run against throwaway files.
 
 ## Architecture
 
 ```
-MainActivity          splash, dynamic colour, Crashlytics gate, in-app update host
-VoiceSearchScreen     all Compose UI, stateless below the top-level composable
-VoiceSearchViewModel  RecognitionListener + UI state + one-shot effects
-SearchPreferencesRepository  DataStore: history, engine, speech language
-SpeechLanguages       asks the recognition service what it supports
-AdsConsent            UMP consent gate; ads SDK starts only once consent allows
-SearchEngine          enum of search targets, URL-encodes the query
-InAppUpdate           Play in-app updates, priority-driven
+MainActivity            splash, dynamic colour, Crashlytics gate, in-app update host, shortcut intent
+ui/VoiceApp             note list or editor, mic permission flow, effects, settings sheet
+ui/NotesListScreen      dictate button, search, notes; the only banner ad lives here
+ui/EditorScreen         text field, live partial text, language chips, mic button
+DictationViewModel      RecognitionListener, restart loop, autosave, UI state + effects
+dictation/SpeechEngine  thin wrapper over SpeechRecognizer (faked in tests)
+dictation/TextAssembly  spoken punctuation, spacing/capitals, insertion at the cursor
+notes/NotesRepository   notes.json in filesDir via AtomicFile
+SettingsRepository      DataStore: engine, speech language + recents, theme, dictation toggles
+SpeechLanguages         asks the recognition service what it supports
+AdsConsent              UMP consent gate; ads SDK starts only once consent allows
+SearchEngine            enum of search targets, URL-encodes the query
+InAppUpdate             Play in-app updates, priority-driven
 ```
 
 ## Privacy
 
 Audio goes to the device's speech recognition service and is never stored or uploaded by this
-app. Search history stays on the device and is excluded from cloud backup (see
-`app/src/main/res/xml/data_extraction_rules.xml`). See [PRIVACY.md](PRIVACY.md).
+app. Notes stay on the device and go only into the user's own Android backup (see
+`app/src/main/res/xml/data_extraction_rules.xml`); the settings file is kept out of cloud backup.
+See [PRIVACY.md](PRIVACY.md).
 
 ## Before a release
 

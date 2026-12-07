@@ -1,35 +1,42 @@
-# Privacy Policy — Voice Search
+# Privacy Policy — Tutur: Speech to Text Notes
 
-_Last updated: 28 October 2026_
+_Last updated: 8 December 2026_
+
+Tutur (package `com.kotlin.voice`, formerly "Voice Search" / "Voice Recognition Demo") turns your
+speech into text notes.
 
 ## What the app collects
 
-**Voice.** When you tap the microphone, audio is passed to the speech recognition service built
-into your device (on most phones, Google's) so it can be turned into text. Voice Search does not
-record, store, or upload audio itself. How that recognition service handles the audio is covered
-by your device vendor's own privacy policy.
+**Voice.** While you dictate, audio from the microphone is passed to the speech recognition
+service built into your device (on most phones, Google's) so it can be turned into text. Tutur does
+not record, store, or upload audio itself. How that recognition service handles the audio is
+covered by your device vendor's own privacy policy.
 
-**Searches.** The text you search for is sent to the search engine you selected (Google, YouTube,
-Bing or DuckDuckGo) by opening it in your browser. Your most recent 20 searches are stored on the
-device so they can be shown to you again. They are not sent to us, and they are excluded from
-Google cloud backup; they transfer only if you move directly to a new device.
+**Notes.** The text of your notes is stored only on your device, in the app's private storage. It
+is never sent to the developer. Notes are included in your device's own Android backup (which
+Google encrypts end to end on devices with a screen lock) so they can be restored on a new phone,
+and they leave the device otherwise only when you choose to: Copy, Share, Export all notes, or
+Search the web (which opens the selected text in your browser with the search engine you chose:
+Google, YouTube, Bing or DuckDuckGo).
 
 **Crash reports.** If the app crashes, Firebase Crashlytics receives a stack trace along with the
 device model, OS version, and a random installation identifier. This is used only to fix bugs.
 
-**Ads.** The app shows banner ads through Google AdMob, which may use your advertising ID. In the
+**Ads.** The app shows a banner ad through Google AdMob, which may use your advertising ID. In the
 EEA, the UK and Switzerland you are asked for consent before any ad is requested, and you can
 change that choice at any time (see below).
 
 ## What the app does not do
 
-There is no account, no login, and no server operated by this app. Nothing you say or search for
-is transmitted to the developer.
+There is no account, no login, and no server operated by this app. Nothing you say or write is
+transmitted to the developer.
 
 ## Your choices
 
-- Revoke microphone access at any time in Android Settings → Apps → Voice → Permissions.
-- Clear stored searches with "Clear all" on the home screen.
+- Revoke microphone access at any time in Android Settings → Apps → Tutur → Permissions.
+- Delete a note from its menu (⋮ → Delete note); uninstalling the app deletes every note on the
+  device.
+- Earlier versions kept your last 20 voice searches on the device; version 7.0 deletes that list.
 - In the EEA, the UK and Switzerland, review or change your ads consent choice at any time in the
   app under Settings → Ad privacy settings.
 

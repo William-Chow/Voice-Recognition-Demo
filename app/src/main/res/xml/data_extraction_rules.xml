@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Android 12+. The two transfer paths get different answers on purpose:
+  Android 12+.
 
-  cloud-backup    search history would sit on Google's servers, so it is excluded.
-  device-transfer stays between the user's own two devices, so the history rides along and a new
-                  phone keeps the engine, language and recent searches.
+  Notes (files/notes.json) go everywhere the user's own backup goes: losing every note on a new
+  phone is the complaint people make most about apps like this. Android's cloud backup is
+  end-to-end encrypted on devices with a screen lock, and the developer never sees it.
+
+  The settings DataStore stays out of cloud backup: before 7.0 it held voice-search history, and
+  it holds nothing worth restoring now.
 -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="datastore/voice_search.preferences_pb" />
     </cloud-backup>
     <device-transfer>
-        <!-- Everything, including the history: this never leaves the user's own hardware. -->
+        <!-- Everything: this never leaves the user's own hardware. -->
     </device-transfer>
 </data-extraction-rules>

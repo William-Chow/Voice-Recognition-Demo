@@ -3,6 +3,10 @@
      backport do the same below 13. Keep in sync with the values-* resource folders. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
+    <locale android:name="ms" />
+    <locale android:name="in" />
     <locale android:name="zh-CN" />
     <locale android:name="zh-TW" />
+    <locale android:name="es" />
+    <locale android:name="pt-BR" />
 </locale-config>
