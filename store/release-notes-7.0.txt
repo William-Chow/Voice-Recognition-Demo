@@ -1,0 +1,152 @@
+<en-US>
+Voice Recognition Demo is now Tutur: Speech to Text Notes.
+• Non-stop dictation that keeps listening through pauses
+• Notes saved automatically, with search, copy, share and export
+• Spoken punctuation and one-tap language switching
+• Now in Malay, Indonesian, Spanish and Portuguese
+• One small banner, never on the dictation screen
+</en-US>
+<en-SG>
+Voice Recognition Demo is now Tutur: Speech to Text Notes.
+• Non-stop dictation that keeps listening through pauses
+• Notes saved automatically, with search, copy, share and export
+• Spoken punctuation and one-tap language switching
+• Now in Malay, Indonesian, Spanish and Portuguese
+• One small banner, never on the dictation screen
+</en-SG>
+<ms-MY>
+Voice Recognition Demo kini dikenali sebagai Tutur: Suara ke Teks & Nota.
+• Taip dengan suara tanpa henti, terus mendengar walaupun anda berhenti seketika
+• Nota disimpan secara automatik, boleh dicari, disalin, dikongsi dan dieksport
+• Tanda baca melalui suara dan tukar bahasa dengan satu ketikan
+• Kini dalam Bahasa Melayu, Indonesia, Sepanyol dan Portugis
+• Hanya satu sepanduk kecil, tidak pernah pada skrin bercakap
+</ms-MY>
+<id>
+Voice Recognition Demo kini menjadi Tutur: Suara ke Teks & Catatan.
+• Dikte tanpa henti yang tetap mendengarkan saat Anda jeda
+• Catatan tersimpan otomatis, bisa dicari, disalin, dibagikan, dan diekspor
+• Tanda baca lewat suara dan ganti bahasa dengan sekali ketuk
+• Kini tersedia dalam bahasa Indonesia, Melayu, Spanyol, dan Portugis
+• Hanya satu banner kecil, tidak pernah di layar dikte
+</id>
+<zh-CN>
+Voice Recognition Demo 现更名为 Tutur：语音转文字笔记。
+• 不间断听写，停顿时也会继续听
+• 笔记自动保存，可搜索、复制、分享和导出
+• 语音标点，一键切换语言
+• 新增马来语、印尼语、西班牙语和葡萄牙语界面
+• 只有一个小横幅广告，听写界面没有广告
+</zh-CN>
+<zh-TW>
+Voice Recognition Demo 現已更名為 Tutur：語音轉文字筆記。
+• 不間斷聽寫，停頓時也會繼續聽
+• 筆記自動儲存，可搜尋、複製、分享和匯出
+• 語音標點，一鍵切換語言
+• 新增馬來文、印尼文、西班牙文和葡萄牙文介面
+• 只有一個小橫幅廣告，聽寫畫面沒有廣告
+</zh-TW>
+<zh-HK>
+Voice Recognition Demo 現已更名為 Tutur：語音轉文字筆記。
+• 不間斷聽寫，停頓時也會繼續聽
+• 筆記自動儲存，可搜尋、複製、分享和匯出
+• 語音標點，一鍵切換語言
+• 新增馬來文、印尼文、西班牙文和葡萄牙文介面
+• 只有一個小橫幅廣告，聽寫畫面沒有廣告
+</zh-HK>
+<es-419>
+Voice Recognition Demo ahora es Tutur: Voz a Texto y Notas.
+• Dictado continuo que sigue escuchando en las pausas
+• Notas guardadas automáticamente, con búsqueda, copiar, compartir y exportar
+• Puntuación por voz y cambio de idioma con un toque
+• Ahora en español, portugués, malayo e indonesio
+• Un solo banner pequeño, nunca en la pantalla de dictado
+</es-419>
+<es-ES>
+Voice Recognition Demo ahora es Tutur: Voz a Texto y Notas.
+• Dictado continuo que sigue escuchando en las pausas
+• Notas guardadas automáticamente, con búsqueda, copiar, compartir y exportar
+• Puntuación por voz y cambio de idioma con un toque
+• Ahora en español, portugués, malayo e indonesio
+• Un solo banner pequeño, nunca en la pantalla de dictado
+</es-ES>
+<pt-BR>
+Voice Recognition Demo agora é Tutur: Voz para Texto e Notas.
+• Ditado contínuo que continua ouvindo nas pausas
+• Notas salvas automaticamente, com pesquisa, copiar, compartilhar e exportar
+• Pontuação por voz e troca de idioma com um toque
+• Agora em português, espanhol, malaio e indonésio
+• Um único banner pequeno, nunca na tela de ditado
+</pt-BR>
+<fr-FR>
+Voice Recognition Demo devient Tutur : Dictée vocale et notes.
+• Dictée continue qui reste à l'écoute pendant les pauses
+• Notes enregistrées automatiquement, avec recherche, copie, partage et export
+• Ponctuation vocale et changement de langue en un geste
+• Interface désormais en malais, indonésien, espagnol et portugais
+• Une seule petite bannière, jamais sur l'écran de dictée
+</fr-FR>
+<it-IT>
+Voice Recognition Demo ora si chiama Tutur: Dettatura vocale e note.
+• Dettatura continua che resta in ascolto anche nelle pause
+• Note salvate automaticamente, con ricerca, copia, condivisione ed esportazione
+• Punteggiatura a voce e cambio lingua con un tocco
+• Interfaccia ora anche in malese, indonesiano, spagnolo e portoghese
+• Un solo piccolo banner, mai nella schermata di dettatura
+</it-IT>
+<ja-JP>
+Voice Recognition Demo は「Tutur：音声入力メモ・文字起こし」に生まれ変わりました。
+• 間があいても聞き取りを続ける連続音声入力
+• メモは自動保存。検索、コピー、共有、書き出しに対応
+• 音声での句読点入力と、ワンタップの言語切り替え
+• マレー語、インドネシア語、スペイン語、ポルトガル語の表示に対応
+• 広告は小さなバナー1つだけ。口述画面には表示しません
+</ja-JP>
+<ko-KR>
+Voice Recognition Demo가 Tutur: 음성 텍스트 변환 메모로 새롭게 바뀌었습니다.
+• 말을 멈춰도 계속 듣는 연속 받아쓰기
+• 메모 자동 저장, 검색·복사·공유·내보내기 지원
+• 음성 문장 부호와 한 번의 탭으로 언어 전환
+• 말레이어, 인도네시아어, 스페인어, 포르투갈어 화면 지원
+• 작은 배너 하나뿐, 받아쓰기 화면에는 광고 없음
+</ko-KR>
+<ru-RU>
+Voice Recognition Demo теперь называется Tutur: Голос в текст и заметки.
+• Непрерывная диктовка, которая не прерывается на паузах
+• Заметки сохраняются автоматически; поиск, копирование, отправка и экспорт
+• Голосовая пунктуация и смена языка одним касанием
+• Интерфейс теперь и на малайском, индонезийском, испанском и португальском
+• Всего один небольшой баннер, никогда на экране диктовки
+</ru-RU>
+<vi>
+Voice Recognition Demo nay là Tutur: Giọng nói thành văn bản.
+• Đọc chính tả liên tục, vẫn nghe khi bạn tạm dừng
+• Ghi chú tự động lưu, có tìm kiếm, sao chép, chia sẻ và xuất tệp
+• Dấu câu bằng giọng nói và đổi ngôn ngữ chỉ với một lần nhấn
+• Giao diện nay có thêm tiếng Mã Lai, Indonesia, Tây Ban Nha và Bồ Đào Nha
+• Chỉ một biểu ngữ nhỏ, không bao giờ ở màn hình đọc chính tả
+</vi>
+<th>
+Voice Recognition Demo เปลี่ยนเป็น Tutur: แปลงเสียงเป็นข้อความ
+• พูดต่อเนื่องได้ ฟังต่อแม้คุณหยุดชั่วครู่
+• โน้ตบันทึกอัตโนมัติ ค้นหา คัดลอก แชร์ และส่งออกได้
+• เครื่องหมายวรรคตอนด้วยเสียง และเปลี่ยนภาษาในแตะเดียว
+• หน้าแอปรองรับภาษามาเลย์ อินโดนีเซีย สเปน และโปรตุเกสแล้ว
+• มีแบนเนอร์เล็กๆ เพียงชิ้นเดียว ไม่แสดงบนหน้าจอพูด
+</th>
+<hi-IN>
+Voice Recognition Demo अब Tutur: आवाज़ से टेक्स्ट नोट्स है।
+• लगातार बोलकर लिखें, रुकने पर भी सुनना जारी रहता है
+• नोट्स अपने-आप सेव, सर्च, कॉपी, शेयर और एक्सपोर्ट के साथ
+• बोलकर विराम चिह्न और एक टैप में भाषा बदलें
+• ऐप अब मलय, इंडोनेशियाई, स्पेनिश और पुर्तगाली में भी
+• सिर्फ़ एक छोटा बैनर, बोलकर लिखने वाली स्क्रीन पर कभी नहीं
+</hi-IN>
+<ta-IN>
+Voice Recognition Demo இப்போது Tutur ஆக மாறியுள்ளது.
+• இடைநிறுத்தினாலும் தொடர்ந்து கேட்கும் தொடர் பேச்சு-உரை
+• குறிப்புகள் தானாகச் சேமிப்பு; தேடல், நகல், பகிர்வு, ஏற்றுமதி
+• குரல் மூலம் நிறுத்தக்குறிகள், ஒரே தட்டலில் மொழி மாற்றம்
+• மலாய், இந்தோனேசியம், ஸ்பானிஷ், போர்ச்சுகீஸ் மொழிகளில் ஆப்ஸ் திரை
+• ஒரே ஒரு சிறிய பேனர், பேசி எழுதும் திரையில் ஒருபோதும் இல்லை
+</ta-IN>
